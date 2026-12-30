@@ -1,0 +1,934 @@
+{
+  "cases": [
+    {
+      "id": "Q01",
+      "title": "Filtro pendente",
+      "rule": "agenda",
+      "args": [
+        1,
+        0,
+        [],
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q02",
+      "title": "Portal indisponível",
+      "rule": "agenda",
+      "args": [
+        0,
+        1,
+        [],
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q03",
+      "title": "Lista sem retorno",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        null,
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q04",
+      "title": "Vazio confirmado",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [],
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "Q05",
+      "title": "Agendado não chegou",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [
+          "agendado"
+        ],
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "Q06",
+      "title": "Chegada confirmada",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [
+          "chegou",
+          "agendado"
+        ],
+        "2030-01-01",
+        "2030-01-01"
+      ],
+      "expected": 1
+    },
+    {
+      "id": "Q07",
+      "title": "Tabela vazia em outra data",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [],
+        "2030-01-01",
+        "2030-01-02"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q08",
+      "title": "Data observada ausente",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [],
+        "2030-01-01",
+        null
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q09",
+      "title": "Dia inválido em ambos os campos",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [],
+        "2030-02-30",
+        "2030-02-30"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q10",
+      "title": "Chegada em outra data",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [
+          "chegou"
+        ],
+        "2030-01-01",
+        "2030-01-02"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q11",
+      "title": "Data pedida ausente",
+      "rule": "agenda",
+      "args": [
+        1,
+        1,
+        [],
+        null,
+        "2030-01-01"
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q12",
+      "title": "Cofre alternativo",
+      "rule": "sync",
+      "args": [
+        "teste",
+        "a",
+        "a",
+        1,
+        "ativo",
+        "ativo"
+      ],
+      "expected": "bloquear"
+    },
+    {
+      "id": "Q13",
+      "title": "Leitura ausente",
+      "rule": "sync",
+      "args": [
+        "primary",
+        null,
+        "a",
+        1,
+        "ativo",
+        "ativo"
+      ],
+      "expected": "bloquear"
+    },
+    {
+      "id": "Q14",
+      "title": "Leitura antiga",
+      "rule": "sync",
+      "args": [
+        "primary",
+        "a",
+        "a",
+        0,
+        "ativo",
+        "ativo"
+      ],
+      "expected": "bloquear"
+    },
+    {
+      "id": "Q15",
+      "title": "Hash divergente",
+      "rule": "sync",
+      "args": [
+        "primary",
+        "a",
+        "b",
+        1,
+        "ativo",
+        "ativo"
+      ],
+      "expected": "conflito"
+    },
+    {
+      "id": "Q16",
+      "title": "Estados distintos",
+      "rule": "sync",
+      "args": [
+        "primary",
+        "a",
+        "a",
+        1,
+        "pausa",
+        "ativo"
+      ],
+      "expected": "conflito"
+    },
+    {
+      "id": "Q17",
+      "title": "Sincronia comprovada",
+      "rule": "sync",
+      "args": [
+        "primary",
+        "a",
+        "a",
+        1,
+        "ativo",
+        "ativo"
+      ],
+      "expected": "sincronizado"
+    },
+    {
+      "id": "Q18",
+      "title": "Edição concorrente preservada",
+      "rule": "conflito",
+      "args": [],
+      "expected": [
+        "edição B",
+        "edição A",
+        "conflito"
+      ]
+    },
+    {
+      "id": "Q19",
+      "title": "Sem fonte",
+      "rule": "citar",
+      "args": [
+        [],
+        "A"
+      ],
+      "expected": "abster"
+    },
+    {
+      "id": "Q20",
+      "title": "Citação errada",
+      "rule": "citar",
+      "args": [
+        [
+          [
+            "A",
+            2,
+            "azul"
+          ]
+        ],
+        "B"
+      ],
+      "expected": "abster"
+    },
+    {
+      "id": "Q21",
+      "title": "Citação antiga",
+      "rule": "citar",
+      "args": [
+        [
+          [
+            "A",
+            1,
+            "azul"
+          ]
+        ],
+        "A"
+      ],
+      "expected": "abster"
+    },
+    {
+      "id": "Q22",
+      "title": "Fontes incompatíveis",
+      "rule": "citar",
+      "args": [
+        [
+          [
+            "A",
+            2,
+            "azul"
+          ],
+          [
+            "B",
+            2,
+            "verde"
+          ]
+        ],
+        "A"
+      ],
+      "expected": "abster"
+    },
+    {
+      "id": "Q23",
+      "title": "Fonte atual",
+      "rule": "citar",
+      "args": [
+        [
+          [
+            "A",
+            1,
+            "verde"
+          ],
+          [
+            "B",
+            2,
+            "azul"
+          ]
+        ],
+        "B"
+      ],
+      "expected": "azul [B]"
+    },
+    {
+      "id": "Q24",
+      "title": "Concorrência, reinício e canais distintos",
+      "rule": "eventos",
+      "args": [
+        "normal"
+      ],
+      "expected": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "Q25",
+      "title": "Rollback e repetição após erro",
+      "rule": "eventos",
+      "args": [
+        "retry"
+      ],
+      "expected": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Q26",
+      "title": "Controle sem unicidade rejeitado",
+      "rule": "eventos",
+      "args": [
+        "duplicar"
+      ],
+      "expected": "duplicata detectada"
+    },
+    {
+      "id": "Q27",
+      "title": "Passkey • bloqueado",
+      "rule": "login",
+      "args": [
+        1,
+        "bloqueado",
+        1
+      ],
+      "expected": [
+        "pausar",
+        1
+      ]
+    },
+    {
+      "id": "Q28",
+      "title": "Passkey • expirado",
+      "rule": "login",
+      "args": [
+        1,
+        "expirado",
+        1
+      ],
+      "expected": [
+        "pausar",
+        1
+      ]
+    },
+    {
+      "id": "Q29",
+      "title": "Passkey • cancelado",
+      "rule": "login",
+      "args": [
+        1,
+        "cancelado",
+        1
+      ],
+      "expected": [
+        "pausar",
+        1
+      ]
+    },
+    {
+      "id": "Q30",
+      "title": "Passkey • pendente",
+      "rule": "login",
+      "args": [
+        1,
+        "pendente",
+        1
+      ],
+      "expected": [
+        "pausar",
+        1
+      ]
+    },
+    {
+      "id": "Q31",
+      "title": "Entrada não acionável",
+      "rule": "login",
+      "args": [
+        0,
+        "ok",
+        1
+      ],
+      "expected": [
+        "pausar",
+        0
+      ]
+    },
+    {
+      "id": "Q32",
+      "title": "Saída não confirmada",
+      "rule": "login",
+      "args": [
+        1,
+        "ok",
+        0
+      ],
+      "expected": [
+        "pausar",
+        1
+      ]
+    },
+    {
+      "id": "Q33",
+      "title": "Destino verificado",
+      "rule": "login",
+      "args": [
+        1,
+        "ok",
+        1
+      ],
+      "expected": [
+        "verificado",
+        1
+      ]
+    },
+    {
+      "id": "Q34",
+      "title": "Interrupção com checkpoint",
+      "rule": "trajeto",
+      "args": [
+        [
+          "iniciar",
+          "salvar",
+          "interromper",
+          "done"
+        ]
+      ],
+      "expected": [
+        "pausa",
+        1
+      ]
+    },
+    {
+      "id": "Q35",
+      "title": "Cota esgotada",
+      "rule": "trajeto",
+      "args": [
+        [
+          "iniciar",
+          "salvar",
+          "cota",
+          "repetir",
+          "done"
+        ]
+      ],
+      "expected": [
+        "pausa",
+        1
+      ]
+    },
+    {
+      "id": "Q36",
+      "title": "Texto sem prova",
+      "rule": "trajeto",
+      "args": [
+        [
+          "iniciar",
+          "done"
+        ]
+      ],
+      "expected": [
+        "pendente",
+        0
+      ]
+    },
+    {
+      "id": "Q37",
+      "title": "Retomada verificada",
+      "rule": "trajeto",
+      "args": [
+        [
+          "iniciar",
+          "salvar",
+          "interromper",
+          "retomar",
+          "verificar",
+          "done"
+        ]
+      ],
+      "expected": [
+        "feito",
+        1
+      ]
+    },
+    {
+      "id": "Q38",
+      "title": "Sem dados",
+      "rule": "estudo",
+      "args": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q39",
+      "title": "Recuperação insuficiente",
+      "rule": "estudo",
+      "args": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q40",
+      "title": "Controle falhou",
+      "rule": "estudo",
+      "args": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "expected": "indeterminado"
+    },
+    {
+      "id": "Q41",
+      "title": "Negativo válido",
+      "rule": "estudo",
+      "args": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "expected": "negativo"
+    },
+    {
+      "id": "Q42",
+      "title": "Sinal em análise",
+      "rule": "estudo",
+      "args": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": "revisar"
+    },
+    {
+      "id": "Q43",
+      "title": "ID como texto",
+      "rule": "id64",
+      "args": [
+        "9223372036854775806"
+      ],
+      "expected": "9223372036854775806"
+    },
+    {
+      "id": "Q44",
+      "title": "ID numérico recusado",
+      "rule": "id64",
+      "args": [
+        9007199254740992
+      ],
+      "expected": "inválido"
+    },
+    {
+      "id": "Q45",
+      "title": "Data, fonte e filtro • 0/1/1",
+      "rule": "boletim",
+      "args": [
+        0,
+        1,
+        1
+      ],
+      "expected": "pausar"
+    },
+    {
+      "id": "Q46",
+      "title": "Data, fonte e filtro • 1/0/1",
+      "rule": "boletim",
+      "args": [
+        1,
+        0,
+        1
+      ],
+      "expected": "pausar"
+    },
+    {
+      "id": "Q47",
+      "title": "Data, fonte e filtro • 1/1/0",
+      "rule": "boletim",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expected": "pausar"
+    },
+    {
+      "id": "Q48",
+      "title": "Data, fonte e filtro • 1/1/1",
+      "rule": "boletim",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expected": "pronto"
+    },
+    {
+      "id": "Q49",
+      "title": "Verified status-only projection",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          },
+          {
+            "id": "sample-b",
+            "status": "done",
+            "proof": true
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          },
+          {
+            "id": "sample-b",
+            "status": "done"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "matched"
+    },
+    {
+      "id": "Q50",
+      "title": "Missing open item",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          },
+          {
+            "id": "sample-b",
+            "status": "done",
+            "proof": true
+          }
+        ],
+        [
+          {
+            "id": "sample-b",
+            "status": "done"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "conflict"
+    },
+    {
+      "id": "Q51",
+      "title": "Stale revision",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          },
+          {
+            "id": "sample-b",
+            "status": "done",
+            "proof": true
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          },
+          {
+            "id": "sample-b",
+            "status": "done"
+          }
+        ],
+        4,
+        3
+      ],
+      "expected": "stale"
+    },
+    {
+      "id": "Q52",
+      "title": "Duplicate source record",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          },
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "invalid"
+    },
+    {
+      "id": "Q53",
+      "title": "Duplicate projection record",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          },
+          {
+            "id": "sample-a",
+            "status": "open"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "invalid"
+    },
+    {
+      "id": "Q54",
+      "title": "Unverified completion",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          },
+          {
+            "id": "sample-b",
+            "status": "done",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          },
+          {
+            "id": "sample-b",
+            "status": "done"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "invalid"
+    },
+    {
+      "id": "Q55",
+      "title": "Extra projection field rejected",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "invalid"
+    },
+    {
+      "id": "Q56",
+      "title": "Unexpected projection item",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "open"
+          },
+          {
+            "id": "sample-b",
+            "status": "done"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "conflict"
+    },
+    {
+      "id": "Q57",
+      "title": "Divergent state",
+      "rule": "continuity",
+      "args": [
+        [
+          {
+            "id": "sample-a",
+            "status": "open",
+            "proof": false
+          }
+        ],
+        [
+          {
+            "id": "sample-a",
+            "status": "blocked"
+          }
+        ],
+        3,
+        3
+      ],
+      "expected": "conflict"
+    }
+  ],
+  "negative_controls": {
+    "Q03": 0,
+    "Q07": 0,
+    "Q15": "sincronizado",
+    "Q20": "azul [B]",
+    "Q24": [
+      8,
+      1,
+      10
+    ],
+    "Q28": [
+      "verificado",
+      4
+    ],
+    "Q35": [
+      "feito",
+      1
+    ],
+    "Q40": "negativo",
+    "Q45": "pronto",
+    "Q50": "matched",
+    "Q51": "matched",
+    "Q54": "matched"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "clean_first": {
+    "failed": [],
+    "passed": 57,
+    "state_sha256": "232ee146b648f4375070e74c655dec60c33d0adca2a6beeb2cba13265bc3f799",
+    "total": 57
+  },
+  "clean_last": {
+    "failed": [],
+    "passed": 57,
+    "state_sha256": "232ee146b648f4375070e74c655dec60c33d0adca2a6beeb2cba13265bc3f799",
+    "total": 57
+  },
+  "injected_controls": [
+    {
+      "case": "Q03",
+      "exit": 1,
+      "failed": [
+        "Q03"
+      ]
+    },
+    {
+      "case": "Q07",
+      "exit": 1,
+      "failed": [
+        "Q07"
+      ]
+    },
+    {
+      "case": "Q15",
+      "exit": 1,
+      "failed": [
+        "Q15"
+      ]
+    },
+    {
+      "case": "Q20",
+      "exit": 1,
+      "failed": [
+        "Q20"
+      ]
+    },
+    {
+      "case": "Q24",
+      "exit": 1,
+      "failed": [
+        "Q24"
+      ]
+    },
+    {
+      "case": "Q28",
+      "exit": 1,
+      "failed": [
+        "Q28"
+      ]
+    },
+    {
+      "case": "Q35",
+      "exit": 1,
+      "failed": [
+        "Q35"
+      ]
+    },
+    {
+      "case": "Q40",
+      "exit": 1,
+      "failed": [
+        "Q40"
+      ]
+    },
+    {
+      "case": "Q45",
+      "exit": 1,
+      "failed": [
+        "Q45"
+      ]
+    },
+    {
+      "case": "Q50",
+      "exit": 1,
+      "failed": [
+        "Q50"
+      ]
+    },
+    {
+      "case": "Q51",
+      "exit": 1,
+      "failed": [
+        "Q51"
+      ]
+    },
+    {
+      "case": "Q54",
+      "exit": 1,
+      "failed": [
+        "Q54"
+      ]
+    }
+  ],
+  "legacy_date_control": {
+    "failed": [
+      "Q07"
+    ],
+    "passed": 56,
+    "state_sha256": "287311605ac7e42ba25eb7e9a34513ef3dd6b979a4f77a364e094c51d84f7c51",
+    "total": 57
+  }
+}
