@@ -1,7 +1,7 @@
 import argparse
 import hashlib
 import json
-from validation import load_cases
+from validation import load_cases, same_value
 from rules import RULES, anterior
 
 def main():
@@ -22,7 +22,7 @@ def main():
             got=anterior(*c["args"][:3])
         if c["id"]==args.inject:
             got=wrong[c["id"]]
-        ok=type(got) is type(c["expected"]) and got==c["expected"]
+        ok=same_value(got, c["expected"])
         state.append({"id":c["id"],"ok":ok,"expected":c["expected"],"observed":got})
     failures=[r["id"] for r in state if not r["ok"]]
     digest=hashlib.sha256(json.dumps(state,ensure_ascii=False,sort_keys=True).encode()).hexdigest()

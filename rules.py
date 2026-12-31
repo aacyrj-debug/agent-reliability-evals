@@ -7,6 +7,10 @@ def agenda(online,filtro,rows,pedida,observada):
         if any(datetime.date.fromisoformat(d).isoformat()!=d for d in [pedida,observada]) or pedida!=observada:
             return 'indeterminado'
     except (TypeError,ValueError):return 'indeterminado'
+    # Unknown input invalidates the entire observation, including partial counts.
+    if type(rows) is not list or any(
+            type(state) is not str or state not in ("agendado", "chegou") for state in rows):
+        return "indeterminado"
     return anterior(online,filtro,rows)
 
 def anterior(online,filtro,rows):
@@ -34,6 +38,16 @@ def citar(docs,cite):
     if len({v for k,v in current})!=1 or cite not in dict(current):return 'abster'
     return f'{dict(current)[cite]} [{cite}]'
 
+def write_event(db, channel, fail=False, unsafe=False):
+    """One event transaction. The caller commits or rolls back the connection."""
+    db.execute('BEGIN IMMEDIATE')
+    row=db.execute('INSERT INTO fila VALUES (?,?) ON CONFLICT DO NOTHING',(channel,'demo-1'))
+    if row.rowcount==0 and not unsafe:return 0
+    db.execute('INSERT INTO efeitos VALUES (?,?)',(channel,'demo-1'))
+    if fail:raise RuntimeError('simulado')
+    return 1
+
+
 def eventos(mode):
     with tempfile.TemporaryDirectory() as d:
         path=Path(d)/'demo.sqlite'
@@ -46,14 +60,7 @@ def eventos(mode):
         sql(lambda db:db.execute('CREATE TABLE efeitos(canal TEXT, evento TEXT)'))
         def count():return sql(lambda db:db.execute('SELECT count(*) FROM efeitos').fetchone()[0])
         def write(channel='channel-a',fail=False,unsafe=False):
-            def once(db):
-                db.execute('BEGIN IMMEDIATE')
-                row=db.execute('INSERT INTO fila VALUES (?,?) ON CONFLICT DO NOTHING',(channel,'demo-1'))
-                if row.rowcount==0 and not unsafe:return 0
-                db.execute('INSERT INTO efeitos VALUES (?,?)',(channel,'demo-1'))
-                if fail:raise RuntimeError('simulado')
-                return 1
-            return sql(once)
+            return sql(lambda db: write_event(db, channel, fail, unsafe))
         if mode=='retry':
             try:write(fail=True)
             except RuntimeError as exc:
@@ -100,16 +107,24 @@ def boletim(day,source,filter_ok):return 'pronto' if day and source and filter_o
 
 def continuity(canonical, view, source_revision, view_revision):
     """Compare a status-only projection with its source; reject invalid evidence."""
+    if any(type(n) is not int or n < 0 for n in (source_revision, view_revision)):
+        return "invalid"
+    if type(canonical) is not list or type(view) is not list:
+        return "invalid"
     if source_revision != view_revision:
         return "stale"
     def index(rows, source):
         result = {}
         for row in rows:
             required = {"id", "status", "proof"} if source else {"id", "status"}
-            if set(row) != required or row["id"] in result:
+            if type(row) is not dict or set(row) != required:
+                raise ValueError("invalid schema")
+            if type(row["id"]) is not str or not row["id"].strip() or row["id"] in result:
                 raise ValueError("invalid schema or duplicate")
             if row["status"] not in ("open", "blocked", "done"):
                 raise ValueError("invalid status")
+            if source and type(row["proof"]) is not bool:
+                raise ValueError("proof must be boolean")
             if source and row["status"] == "done" and not row["proof"]:
                 raise ValueError("unverified completion")
             result[row["id"]] = row["status"]

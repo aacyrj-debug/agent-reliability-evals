@@ -331,7 +331,7 @@
     },
     {
       "id": "Q24",
-      "title": "Concorrência, reinício e canais distintos",
+      "title": "Concorrência, novas conexões no mesmo processo e canais distintos",
       "rule": "eventos",
       "args": [
         "normal"

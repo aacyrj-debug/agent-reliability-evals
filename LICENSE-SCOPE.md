@@ -8,3 +8,8 @@ MIT applies only to the project-owned software listed below, to the extent the o
 - `run_battery.py`
 - `run_evals.py`
 - `validation.py`
+- `receipt_demo.py`
+- `test_boundaries.py`
+- `test_receipt_demo.py`
+
+The list covers only the project-owned code in these seven files. This notice grants no additional rights in the synthetic fixtures, results, diagrams, documentation or third-party materials. Existing third-party notices and terms remain in effect.

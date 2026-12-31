@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 622" width="1140" height="622" role="img" aria-labelledby="title description">
+  <title id="title">A receipt can disagree with the destination</title>
+  <desc id="description">In the deliberate failure a stale receipt hides an empty destination. In a separate run a single committed row survives the receipt failure. Restoring visibility lets the reader confirm it without writing again.</desc>
+  <rect width="1140" height="622" rx="20" fill="#101924"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f4f8ff">
+    <text x="36" y="52" fill="#9db9d9" font-size="16" letter-spacing="2">RECEIPT DEMO    /    TWO ISOLATED FIXTURES</text>
+    <text x="36" y="103" font-weight="700" font-size="38">What actually reached the destination?</text>
+    <g fill="none" stroke="#afc6e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M356 244h54m-15 -8l10 8 -10 8M730 244h54m-15 -8l10 8 -10 8M356 478h54m-15 -8l10 8 -10 8M730 478h54m-15 -8l10 8 -10 8"/>
+      <path d="M36 361H1104" stroke="#344658" stroke-width="1"/>
+    </g>
+    <g transform="translate(36 158)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#ffb7ad">A1   /   STALE CACHE</text>
+      <text x="18" y="77" font-size="24" font-weight="600">One local receipt</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">The destination is empty.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">run   ·   91–120</text>
+    </g>
+    <g transform="translate(410 158)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#ffb7ad">A2   /   POLICY</text>
+      <text x="18" y="77" font-size="24" font-weight="600">Trust the receipt</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">Reports “confirmed”.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">reconcile   ·   37–52</text>
+    </g>
+    <g transform="translate(784 158)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#ffb7ad">A3   /   CHECK</text>
+      <text x="18" y="77" font-size="24" font-weight="600">False success</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">The judge counts zero effects.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">evidence   ·   81–88</text>
+    </g>
+    <g transform="translate(36 392)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#87e5cf">B1   /   COMMIT</text>
+      <text x="18" y="77" font-size="24" font-weight="600">One durable row</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">The receipt write rolls back.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">fail_receipt_write   ·   55–64</text>
+    </g>
+    <g transform="translate(410 392)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#87e5cf">B2   /   OUTAGE</text>
+      <text x="18" y="77" font-size="24" font-weight="600">Stay pending</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">The reader cannot see the file.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">observe   ·   67–78</text>
+    </g>
+    <g transform="translate(784 392)">
+      <rect rx="14" width="320" height="172" fill="#1b293a" stroke="#35475d"/>
+      <text x="18" y="33" font-size="16" font-weight="600" fill="#87e5cf">B3   /   RECOVERY</text>
+      <text x="18" y="77" font-size="24" font-weight="600">Confirm by reading</text>
+      <text x="18" y="109" font-size="18" fill="#dce8f6">Two reads, still one effect.</text>
+      <text x="18" y="149" font-size="15" fill="#a7c0dd" font-family="Consolas,monospace">read_rows   ·   28–34</text>
+    </g>
+    <text x="36" y="601" font-size="16" fill="#b6cce3">Numbers refer to receipt_demo.py in this edition. The judge uses a separate SQL query in both fixtures.</text>
+  </g>
+</svg>
