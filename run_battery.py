@@ -1,6 +1,8 @@
 """Run twice clean and verify every negative control independently."""
 import json, subprocess, sys
 from pathlib import Path
+if not __debug__:
+    raise SystemExit("Run without -O or -OO to preserve validation checks")
 root=Path(__file__).resolve().parent
 payload=json.loads((root/"cases.json").read_text(encoding="utf-8"))
 def run(*args):
@@ -17,4 +19,7 @@ expected=[c["id"] for c in payload["cases"] if c["rule"]=="agenda" and c["args"]
 assert len(expected)==1 and status==1 and legacy["failed"]==expected
 b,last=run()
 assert a==b==0 and first==last and first["passed"]==len(payload["cases"])
-print(json.dumps({"clean_first":first,"clean_last":last,"injected_controls":records,"legacy_date_control":legacy},indent=2,sort_keys=True))
+result={"clean_first":first,"clean_last":last,"injected_controls":records,"legacy_date_control":legacy}
+if result != json.loads((root/"RESULTS.json").read_text(encoding="utf-8")):
+    raise SystemExit("Battery differs from the reviewed release, including negative controls")
+print(json.dumps(result,indent=2,sort_keys=True))
