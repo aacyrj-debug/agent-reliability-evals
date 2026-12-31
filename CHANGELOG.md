@@ -1,3 +1,7 @@
+# CI review of 1.1.0
+
+The separate `ci/v1.1.0` branch adds a push-only [workflow](.github/workflows/release-checks.yml) for the documented commands. It updates the guide and checksums. The tagged release, original evaluation, test code, cases and frozen results remain unchanged. Hosted results apply only to the commit tested.
+
 # Changes in 1.1.0
 
 Compared with [the original evaluation](https://github.com/aacyrj-debug/agent-reliability-evals/tree/fb7c8d0ce1f752ba810e92448c79156c09f61ea9).

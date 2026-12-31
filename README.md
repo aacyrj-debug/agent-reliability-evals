@@ -6,6 +6,12 @@ Use Python 3.10+ with standard-library SQLite 3.24 or later. Run from the projec
 
 See [changes in 1.1.0](CHANGELOG.md) for the comparison with the original evaluation. Run Python without optimization. Keep LF line endings when checking file hashes.
 
+## CI review branch
+
+Only pushes to `ci/v1.1.0` in the public upstream repository run [this workflow](.github/workflows/release-checks.yml). Its base is [v1.1.0](https://github.com/aacyrj-debug/agent-reliability-evals/commit/4b0d4b4483a654d2f807d5cdc004cae3d427aeae). The [original evaluation](https://github.com/aacyrj-debug/agent-reliability-evals/commit/fb7c8d0ce1f752ba810e92448c79156c09f61ea9) remains separate.
+
+The workflow runs the commands below on standard Ubuntu and Windows runners with Python 3.12. The deliberately faulty demo must exit 1 and print exactly the four expected observations. A crash also returning 1 fails the check. Inspect the Actions run for the specific commit to confirm hosted results.
+
 ## Reproduce false success
 
 Run the deliberately faulty policy first. **Exit 1 is expected.** Run the next command separately, even if the first fails.

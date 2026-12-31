@@ -1,0 +1,84 @@
+name: Release 1.1.0 checks
+
+'on':
+  push:
+    branches: ['ci/v1.1.0']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'aacyrj-debug/agent-reliability-evals' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/ci/v1.1.0' &&
+      github.event.deleted == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          check-latest: false
+      - name: Verify both demo policies and the frozen battery
+        shell: python {0}
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          if not __debug__:
+              sys.exit("Assertions must be enabled")
+
+          def run(*args, code=0, verbose=False):
+              print("python", *args, flush=True)
+              p = subprocess.run([sys.executable, *args], capture_output=True,
+                                 encoding="utf-8", timeout=120)
+              print(p.stdout, end="")
+              if p.stderr:
+                  print(p.stderr, end="", file=sys.stderr)
+              if p.returncode != code or (p.stderr and not verbose):
+                  sys.exit(f"Unexpected exit or diagnostic (exit {p.returncode}, expected {code})")
+              return p.stderr if verbose else p.stdout
+
+          stale = "FAIL  stale receipt  state=confirmed effects=0 receipts=1"
+          fixed = "PASS  stale receipt  state=pending   effects=0 receipts=1"
+          recovery = [
+              "PASS  read outage    state=pending   effects=1 receipts=0",
+              "PASS  recovery       state=confirmed effects=1 receipts=0",
+              "PASS  repeat read    state=confirmed effects=1 receipts=0",
+          ]
+          assert run("receipt_demo.py", "--trust-cache", code=1).splitlines() == [stale, *recovery]
+          assert run("receipt_demo.py").splitlines() == [fixed, *recovery]
+
+          frozen = json.loads(Path("RESULTS.json").read_text(encoding="utf-8"))
+          clean = json.loads(run("run_evals.py"))
+          assert clean == frozen["clean_first"] == frozen["clean_last"]
+          assert clean["passed"] == clean["total"] == 57 and not clean["failed"]
+          battery = json.loads(run("run_battery.py"))
+          assert battery == frozen
+          controls = battery["injected_controls"]
+          assert len(controls) == len({r["case"] for r in controls}) == 12
+          assert all(r["exit"] == 1 and r["failed"] == [r["case"]] for r in controls)
+          assert battery["legacy_date_control"]["failed"] == ["Q07"]
+
+          report = run("-m", "unittest", "-v", "test_receipt_demo", "test_boundaries", verbose=True)
+          assert "Ran 15 tests in " in report and report.strip().endswith("OK")
+          first, second = json.loads(run("test_boundaries.py"))
+          assert first["pid"] != second["pid"]
+          assert [first["exit"], second["exit"]] == [73, 0]
+          assert first["effects"] == second["effects"] == 1
+          print("57 catalog cases, 15 unit tests, 12 injected failures and Q07 verified")
