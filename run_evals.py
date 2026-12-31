@@ -1,17 +1,19 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from validation import load_cases
 from rules import RULES, anterior
 
 def main():
-    p=argparse.ArgumentParser()
+    p=argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument("--inject", help="inject one known wrong response; expect exit 1")
     p.add_argument("--legacy-date", action="store_true", help="run actual previous date-unaware rule on wrong-day case")
     args = p.parse_args()
-    payload=json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
-    cases, wrong=payload["cases"], payload["negative_controls"]
-    if args.inject and (args.inject not in wrong or args.legacy_date):
+    try:
+        cases, wrong = load_cases()
+    except (ValueError, KeyError, TypeError, OSError):
+        p.error("invalid release cases or controls")
+    if args.inject is not None and (args.inject not in wrong or args.legacy_date):
         p.error("unknown or incompatible control")
     state=[]
     for c in cases:

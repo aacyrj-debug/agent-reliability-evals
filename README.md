@@ -13,6 +13,8 @@ Use Python 3.10+ with standard library SQLite supporting UPSERT (SQLite >= 3.24)
 
 A clean run exits 0. A chosen negative control exits 1 with exactly that case failing; run the battery for every known injected control, the actual earlier date-unaware queue rule, then a second clean run. An unknown control exits 2. The SQLite fixture also deliberately creates a duplicate in a disposable database and expects duplicate detection.
 
+This edition freezes the order of Q01 through Q57 and twelve distinct injected IDs. Duplicate JSON keys, wrong control mappings and controls equal to the reference answer are rejected. The battery reconstructs the expected trace from the cases and checks each child report, including its digest, exact failure IDs, counts, exit status and empty stderr. The legacy Q07 probe deliberately shares a result with the Q07 injection. A matching report alone cannot authenticate which implementation ran. Review the fixtures, expected results and validator together before changing the edition.
+
 ## Continuity audit
 
 The method uses one canonical task registry and derives status-only views instead of creating conflicting memories. A proof-bearing source may mark completion; a projection may not add proof or extra fields. A revision check prevents stale views from being accepted; duplicate, missing, divergent and unexpected records are flagged. In real deployments, evaluate read-back at each authorized destination, not merely delivery or cache receipt; preserve originals and compare content hashes. The present module tests synthetic record comparison only, not synchronization with external software, durable memory, or an interface.

@@ -7,3 +7,4 @@ MIT applies only to the project-owned software listed below, to the extent the o
 - `rules.py`
 - `run_battery.py`
 - `run_evals.py`
+- `validation.py`
